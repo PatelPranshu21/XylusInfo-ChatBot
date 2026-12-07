@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generalized Multi-Website AI Chatbot - Live Demo</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --bg: #f9fafb;
+      --card-bg: #ffffff;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #4f46e5, #9333ea);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    .container {
+      max-width: 1080px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+    .hero p {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .card h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .snippet-box {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+    .code-tag { color: #f38ba8; }
+    .code-attr { color: #fab387; }
+    .code-val { color: #a6e3a1; }
+    .btn-action {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background 0.15s;
+    }
+    .btn-action:hover {
+      background: #4338ca;
+    }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .faq-item {
+      padding: 12px 16px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .faq-item:hover {
+      background: #f3f4f6;
+      border-color: var(--primary);
+    }
+    .faq-item strong {
+      color: #111827;
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">AI</div>
+      <div>
+        <div class="brand-title">Multi-Website AI Chatbot</div>
+        <div class="brand-sub">Universal Embeddable Widget Demo</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="/docs" target="_blank">API Swagger</a>
+      <a href="/health" target="_blank">Health Check</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <span class="badge">Production-Ready Architecture</span>
+      <h1>Integrate an AI Chatbot in 30 Seconds</h1>
+      <p>A centralized multi-tenant backend serving thousands of independent websites with strict knowledge isolation, LangGraph conversational RAG, and Qdrant vector storage.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>🛠️ Integration Snippet</h2>
+        <p style="color: var(--text-muted); font-size: 13.5px;">Add this single snippet to any existing HTML website right before the closing <code>&lt;/body&gt;</code> tag:</p>
+
+        <div class="snippet-box">
+&lt;<span class="code-tag">script</span><br/>
+&nbsp;&nbsp;<span class="code-attr">src</span>=<span class="code-val">"/widget/widget.js"</span><br/>
+&nbsp;&nbsp;<span class="code-attr">data-website-id</span>=<span class="code-val">"<span id="demo-public-id">pub_demo_website</span>"</span>&gt;<br/>
+&lt;/<span class="code-tag">script</span>&gt;
+        </div>
+
+        <div style="margin-top: 16px;">
+          <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Test with a specific Public Website ID:</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="custom-public-id" placeholder="Enter pub_... ID" style="flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px;" />
+            <button class="btn-action" style="margin-top: 0; padding: 8px 14px;" onclick="switchWidget()">Switch</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>💡 Sample Test Scenarios</h2>
+        <p style="color: var(--text-muted); font-size: 13.5px;">Click the floating button in the bottom right corner to test the widget. Try asking questions such as:</p>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <strong>🎓 Admissions & Courses (ABC College)</strong>
+            "What courses do you offer and what is the fee for the first one?"
+          </div>
+          <div class="faq-item">
+            <strong>🛒 Products & Returns (XYZ Store)</strong>
+            "What is your return policy and do you offer free shipping?"
+          </div>
+          <div class="faq-item">
+            <strong>🛡️ Strict Isolation Verification</strong>
+            "Ask ABC College about XYZ Store's refund policy to verify isolation."
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function switchWidget() {
+      var customId = document.getElementById('custom-public-id').value.trim();
+      if (!customId) return;
+      document.getElementById('demo-public-id').textContent = customId;
+
+      // Update URL query parameter without page reload
+      var url = new URL(window.location.href);
+      url.searchParams.set('website_id', customId);
+      window.history.replaceState({}, '', url.toString());
+
+      // Remove existing widget if loaded
+      var existingRoot = document.getElementById('ai-chatbot-widget-root');
+      if (existingRoot) existingRoot.remove();
+      window.__AI_CHATBOT_WIDGET_LOADED__ = false;
+
+      // Remove old widget script elements
+      var oldScripts = document.querySelectorAll('script[data-website-id]');
+      oldScripts.forEach(function (s) { s.remove(); });
+
+      // Load new widget script
+      var newScript = document.createElement('script');
+      newScript.src = '/widget/widget.js';
+      newScript.setAttribute('data-website-id', customId);
+      document.body.appendChild(newScript);
+    }
+
+    // Auto-detect public website ID from URL query param ?website_id=...
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var wid = params.get('website_id') || params.get('public_website_id');
+      if (wid) {
+        document.getElementById('custom-public-id').value = wid;
+        document.getElementById('demo-public-id').textContent = wid;
+      }
+    })();
+  </script>
+
+  <!-- Embed Widget for Live Demo -->
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var wid = params.get('website_id') || params.get('public_website_id') || 'pub_07d2811440a6bac7547e8979';
+      var s = document.createElement('script');
+      s.src = '/widget/widget.js';
+      s.setAttribute('data-website-id', wid);
+      document.body.appendChild(s);
+    })();
+  </script>
+
+</body>
+</html>

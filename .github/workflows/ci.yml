@@ -1,0 +1,21 @@
+name: CI — Static Checks & Mocked Unit Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run offline mocked unit tests (zero LLM / zero secrets)
+        run: |
+          python -m unittest backend/tests/test_saas_upgrade.py -v
+          python -m unittest scratch/test_page_local_v2.py -v
+          python -m unittest scratch/test_stage_5_optimization.py -v
