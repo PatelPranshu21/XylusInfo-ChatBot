@@ -12,10 +12,16 @@ logger = logging.getLogger(__name__)
 GREETING_PHRASES = {
     "hi", "hello", "hey", "greetings", "good morning", "good afternoon",
     "good evening", "howdy", "hi there", "hello there", "hey there",
+}
+WELLBEING_PHRASES = {
     "how are you", "how are you doing", "hows it going", "how is it going",
     "hi how are you", "hello how are you", "hey how are you",
     "hi how are you doing", "hello how are you doing", "hey how are you doing",
     "good morning how are you", "good afternoon how are you", "good evening how are you",
+    "how have you been", "how are things",
+}
+ACTIVITY_PHRASES = {
+    "what are you doing", "what are you up to", "whats up", "what is up", "whatcha doing",
 }
 THANKS_PHRASES = {
     "thanks", "thank you", "thank you so much", "thanks a lot", "thx",
@@ -26,14 +32,20 @@ FAREWELL_PHRASES = {
     "bye", "goodbye", "good bye", "see you", "see ya", "take care",
     "have a nice day", "have a great day", "bye bye", "talk later", "cya",
 }
-CONVERSATIONAL_INTENTS = {"greeting", "thanks", "farewell"}
+CONVERSATIONAL_INTENTS = {
+    "greeting",
+    "small_talk_wellbeing",
+    "small_talk_activity",
+    "thanks",
+    "farewell",
+}
 
 
 def classify_conversational_intent(question: str) -> str:
     """
     Lightweight deterministic classifier for purely conversational messages
-    (greetings, thank-you notes, farewells) so they never trigger RAG retrieval
-    or attach unrelated Helpful Resources links.
+    (greetings, wellbeing/activity small talk, thank-you notes, farewells) so they
+    never trigger RAG retrieval, repeat the initial greeting, or attach unrelated links.
     """
     clean_q = re.sub(r"[^\w\s]", "", (question or "").lower()).strip()
     clean_q = re.sub(r"\s+", " ", clean_q)
@@ -41,6 +53,10 @@ def classify_conversational_intent(question: str) -> str:
         return "website_specific"
     if clean_q in GREETING_PHRASES:
         return "greeting"
+    if clean_q in WELLBEING_PHRASES:
+        return "small_talk_wellbeing"
+    if clean_q in ACTIVITY_PHRASES:
+        return "small_talk_activity"
     if clean_q in THANKS_PHRASES:
         return "thanks"
     if clean_q in FAREWELL_PHRASES:
@@ -160,22 +176,38 @@ def fallback_node(state: ChatState) -> Dict[str, Any]:
     escalation = state.get("escalation_contact")
 
     if classification == "greeting":
-        greeting = GREETING_RESPONSE.format(website_name=website_name)
         return {
-            "answer": greeting,
+            "answer": GREETING_RESPONSE,
             "sources": [],
+            "doc_images": [],
+        }
+
+    if classification == "small_talk_wellbeing":
+        return {
+            "answer": "I'm doing well, thank you! How can I help you?",
+            "sources": [],
+            "doc_images": [],
+        }
+
+    if classification == "small_talk_activity":
+        return {
+            "answer": "I'm here and ready to help! What can I assist you with?",
+            "sources": [],
+            "doc_images": [],
         }
 
     if classification == "thanks":
         return {
-            "answer": "You're welcome! Let me know if there's anything else I can help you with.",
+            "answer": "You're welcome!",
             "sources": [],
+            "doc_images": [],
         }
 
     if classification == "farewell":
         return {
-            "answer": "Goodbye! Feel free to reach out anytime if you have more questions.",
+            "answer": "Goodbye! Have a great day!",
             "sources": [],
+            "doc_images": [],
         }
 
     # Missing information fallback

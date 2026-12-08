@@ -30,7 +30,13 @@ def route_after_validation(state: ChatState) -> str:
 
 
 def route_after_classification(state: ChatState) -> str:
-    if state.get("classification") in ("greeting", "thanks", "farewell"):
+    if state.get("classification") in (
+        "greeting",
+        "small_talk_wellbeing",
+        "small_talk_activity",
+        "thanks",
+        "farewell",
+    ):
         return "fallback"
     return "retrieve_context"
 

@@ -108,4 +108,4 @@ Current User Question:
 
 Standalone Search Query:"""
 
-GREETING_RESPONSE = """Hello! Welcome to {website_name}. How can I assist you today? You can ask me questions about our features, offerings, documentation, or services."""
+GREETING_RESPONSE = """Hello! How can I assist you today?"""

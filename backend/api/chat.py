@@ -324,7 +324,7 @@ async def send_message(
     llm_error_code = workflow_output.get("llm_error_code")
 
     # Never attach knowledge-base resources, screenshots, or support CTA to purely conversational intents
-    if classification in ("greeting", "thanks", "farewell") or llm_error_code:
+    if classification in ("greeting", "small_talk_wellbeing", "small_talk_activity", "thanks", "farewell") or llm_error_code:
         helpful_docs, youtube_vids = [], []
         doc_images_data: List[Dict[str, Any]] = []
         support_url = None
